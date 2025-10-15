@@ -1,5 +1,7 @@
 package qouteall.imm_ptl.core.portal;
 
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
+
 import com.mojang.logging.LogUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
@@ -81,39 +83,39 @@ public class PortalExtension {
     
     private void readFromNbt(CompoundTag compoundTag) {
         if (compoundTag.contains("motionAffinity")) {
-            motionAffinity = compoundTag.getDouble("motionAffinity");
+            motionAffinity = NbtHelper.getDouble(compoundTag, "motionAffinity", 0.0);
         }
         else {
             motionAffinity = 0;
         }
         if (compoundTag.contains("adjustPositionAfterTeleport")) {
-            adjustPositionAfterTeleport = compoundTag.getBoolean("adjustPositionAfterTeleport");
+            adjustPositionAfterTeleport = NbtHelper.getBoolean(compoundTag, "adjustPositionAfterTeleport", true);
         }
         else {
             adjustPositionAfterTeleport = true;
         }
         
         if (compoundTag.contains("bindCluster")) {
-            bindCluster = compoundTag.getBoolean("bindCluster");
+            bindCluster = NbtHelper.getBoolean(compoundTag, "bindCluster", true);
         }
         else {
             bindCluster = true;
         }
         
-        if (compoundTag.hasUUID("reversePortalId")) {
-            reversePortalId = compoundTag.getUUID("reversePortalId");
+        if (NbtHelper.hasUUID(compoundTag, "reversePortalId")) {
+            reversePortalId = NbtHelper.getUUID(compoundTag, "reversePortalId", null);
         }
         else {
             reversePortalId = null;
         }
-        if (compoundTag.hasUUID("flippedPortalId")) {
-            flippedPortalId = compoundTag.getUUID("flippedPortalId");
+        if (NbtHelper.hasUUID(compoundTag, "flippedPortalId")) {
+            flippedPortalId = NbtHelper.getUUID(compoundTag, "flippedPortalId", null);
         }
         else {
             flippedPortalId = null;
         }
-        if (compoundTag.hasUUID("parallelPortalId")) {
-            parallelPortalId = compoundTag.getUUID("parallelPortalId");
+        if (NbtHelper.hasUUID(compoundTag, "parallelPortalId")) {
+            parallelPortalId = NbtHelper.getUUID(compoundTag, "parallelPortalId", null);
         }
         else {
             parallelPortalId = null;
@@ -127,13 +129,13 @@ public class PortalExtension {
         compoundTag.putBoolean("adjustPositionAfterTeleport", adjustPositionAfterTeleport);
         compoundTag.putBoolean("bindCluster", bindCluster);
         if (reversePortalId != null) {
-            compoundTag.putUUID("reversePortalId", reversePortalId);
+            qouteall.imm_ptl.core.mc_utils.NbtHelper.putUUID(compoundTag, "reversePortalId", reversePortalId);
         }
         if (flippedPortalId != null) {
-            compoundTag.putUUID("flippedPortalId", flippedPortalId);
+            qouteall.imm_ptl.core.mc_utils.NbtHelper.putUUID(compoundTag, "flippedPortalId", flippedPortalId);
         }
         if (parallelPortalId != null) {
-            compoundTag.putUUID("parallelPortalId", parallelPortalId);
+            qouteall.imm_ptl.core.mc_utils.NbtHelper.putUUID(compoundTag, "parallelPortalId", parallelPortalId);
         }
     }
     

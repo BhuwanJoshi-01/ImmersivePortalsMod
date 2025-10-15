@@ -119,7 +119,7 @@ public class PacketRedirection {
         else {
             serverPlayNetworkHandler.send(
                 createRedirectedMessage(
-                    serverPlayNetworkHandler.player.server,
+                    serverPlayNetworkHandler.player.getServer(),
                     dimension,
                     packet
                 )
@@ -178,7 +178,9 @@ public class PacketRedirection {
         ResourceKey<Level> dimension,
         Packet<ClientGamePacketListener> packet
     ) {
-        player.connection.send(createRedirectedMessage(player.server, dimension, packet));
+    MinecraftServer srv = player.getServer();
+    if (srv == null) return;
+    player.connection.send(createRedirectedMessage(srv, dimension, packet));
     }
     
     // Note this doesn't consider bundle packet

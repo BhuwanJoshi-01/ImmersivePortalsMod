@@ -634,7 +634,7 @@ public class ClientTeleportationManager {
             return;
         }
         
-        Vec3 levitationVec = Vec3.atLowerCornerOf(levitationDir.getNormal());
+    Vec3 levitationVec = McHelper.getDirectionNormalVec(levitationDir);
         
         Vec3 offset = levitationVec.scale(delta);
         

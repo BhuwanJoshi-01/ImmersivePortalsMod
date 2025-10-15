@@ -2,6 +2,7 @@ package qouteall.imm_ptl.core.portal.animation;
 
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.nbt.CompoundTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -149,12 +150,12 @@ public record UnilateralPortalState(
     }
     
     public static UnilateralPortalState fromTag(CompoundTag tag) {
-        ResourceKey<Level> dimension = Helper.dimIdToKey(tag.getString("dimension"));
+        ResourceKey<Level> dimension = Helper.dimIdToKey(NbtHelper.getString(tag, "dimension", ""));
         Vec3 point = Helper.getVec3d(tag, "position");
-        DQuaternion orientation = DQuaternion.fromTag(tag.getCompound("orientation"));
-        double width = tag.getDouble("width");
-        double height = tag.getDouble("height");
-        double thickness = tag.getDouble("thickness");
+        DQuaternion orientation = DQuaternion.fromTag(NbtHelper.getCompound(tag, "orientation", new CompoundTag()));
+        double width = NbtHelper.getDouble(tag, "width", 0.0);
+        double height = NbtHelper.getDouble(tag, "height", 0.0);
+        double thickness = NbtHelper.getDouble(tag, "thickness", 0.0);
         return new UnilateralPortalState(
             dimension, point, orientation, width, height, thickness
         );

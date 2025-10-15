@@ -104,7 +104,8 @@ public class MiscNetworking {
             ImmutableMap.Builder<ResourceKey<Level>, ResourceKey<DimensionType>> builder =
                 new ImmutableMap.Builder<>();
             
-            for (String key : dimTypeTag.getAllKeys()) {
+            java.util.Collection<String> keys = qouteall.imm_ptl.core.mc_utils.MyNbtTextFormatter.getCompoundKeys(dimTypeTag);
+            for (String key : keys) {
                 ResourceKey<Level> dimId = ResourceKey.create(
                     Registries.DIMENSION,
                     McHelper.newResourceLocation(key)

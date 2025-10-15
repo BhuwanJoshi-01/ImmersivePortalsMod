@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.8-SNAPSHOT'
+    id 'fabric-loom' version '1.10.1'
 
     id 'maven-publish'
 
@@ -67,11 +67,15 @@ loom {
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
 
+    // detect local sodium/iris jars placed in project root (allows deterministic local testing)
+    def sodiumLocalFiles = fileTree(dir: projectDir, include: 'sodium*.jar').files
+    def irisLocalFiles = fileTree(dir: projectDir, include: 'iris*.jar').files
+
     mappings loom.layered() {
         officialMojangMappings() {
             setNameSyntheticMembers(false)
         }
-        parchment("org.parchmentmc.data:parchment-1.21:2024.07.28")
+        // parchment("org.parchmentmc.data:parchment-1.21.1:2024.08.25")
     }
 
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -89,9 +93,17 @@ dependencies {
     modCompileOnly "maven.modrinth:modmenu:${modmenu_version}"
     modLocalRuntime "maven.modrinth:modmenu:${modmenu_version}"
 
-    modCompileOnly "${project.sodium_path}"
+    if (!sodiumLocalFiles.isEmpty()) {
+        modCompileOnly files(sodiumLocalFiles.iterator().next())
+    } else {
+        modCompileOnly "${project.sodium_path}"
+    }
 
-    modCompileOnly "${project.iris_path}"
+    if (!irisLocalFiles.isEmpty()) {
+        modCompileOnly files(irisLocalFiles.iterator().next())
+    } else {
+        modCompileOnly "${project.iris_path}"
+    }
 
     modCompileOnly("com.github.qouteall:GravityChanger:${gravity_changer_version}") {
         exclude(group: "net.fabricmc.fabric-api")
@@ -106,11 +118,19 @@ dependencies {
     // put these into inner mod to reduce duplicate MC jar
 
     if (project.enable_sodium.equals('true')) {
-        modLocalRuntime "${project.sodium_path}"
+        if (!sodiumLocalFiles.isEmpty()) {
+            modLocalRuntime files(sodiumLocalFiles.iterator().next())
+        } else {
+            modLocalRuntime "${project.sodium_path}"
+        }
     }
 
     if (project.enable_iris.equals('true')) {
-        modLocalRuntime "${project.iris_path}"
+        if (!irisLocalFiles.isEmpty()) {
+            modLocalRuntime files(irisLocalFiles.iterator().next())
+        } else {
+            modLocalRuntime "${project.iris_path}"
+        }
         implementation "org.anarres:jcpp:1.4.14" // for iris
         implementation 'io.github.douira:glsl-transformer:2.0.0-pre13' // for iris
         implementation 'org.antlr:antlr4-runtime:4.11.1' // for iris
@@ -160,7 +180,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 17
+    it.options.release = 21
 }
 
 java {
@@ -171,6 +191,13 @@ java {
 
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
+}
+
+// Update Java compatibility to 21 for Minecraft 1.21.8
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 

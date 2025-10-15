@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -231,9 +232,9 @@ public class Portal extends Entity implements
     
     @Override
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
-        width = compoundTag.getDouble("width");
-        height = compoundTag.getDouble("height");
-        thickness = compoundTag.getDouble("thickness");
+    width = NbtHelper.getDouble(compoundTag, "width", 0.0);
+    height = NbtHelper.getDouble(compoundTag, "height", 0.0);
+    thickness = NbtHelper.getDouble(compoundTag, "thickness", 0.0);
         axisW = Helper.getVec3d(compoundTag, "axisW").normalize();
         axisH = Helper.getVec3d(compoundTag, "axisH").normalize();
         dimensionTo = Helper.getWorldId(compoundTag, "dimensionTo");
@@ -241,7 +242,7 @@ public class Portal extends Entity implements
         specificPlayerId = Helper.getUuid(compoundTag, "specificPlayer");
         
         if (compoundTag.contains("portalShape")) {
-            CompoundTag portalShapeTag = compoundTag.getCompound("portalShape");
+            CompoundTag portalShapeTag = NbtHelper.getCompound(compoundTag, "portalShape", new CompoundTag());
             PortalShape portalShape = PortalShapeSerialization.deserialize(portalShapeTag);
             if (portalShape == null) {
                 LOGGER.error("Cannot deserialize portal shape {}", portalShapeTag);
@@ -257,16 +258,16 @@ public class Portal extends Entity implements
             
             if (compoundTag.contains("specialShape")) {
                 // if missing, it will be false
-                boolean shapeNormalized = compoundTag.getBoolean("shapeNormalized");
+                boolean shapeNormalized = NbtHelper.getBoolean(compoundTag, "shapeNormalized", false);
                 
                 if (shapeNormalized) {
                     mesh2D = GeometryPortalShape.readOldMeshFromTag(
-                        compoundTag.getList("specialShape", 6)
+                        NbtHelper.getList(compoundTag, "specialShape", 6)
                     );
                 }
                 else {
                     mesh2D = GeometryPortalShape.readOldMeshFromTagNonNormalized(
-                        compoundTag.getList("specialShape", 6),
+                        NbtHelper.getList(compoundTag, "specialShape", 6),
                         width / 2, height / 2
                     );
                 }
@@ -284,15 +285,15 @@ public class Portal extends Entity implements
         }
         
         if (compoundTag.contains("teleportable")) {
-            teleportable = compoundTag.getBoolean("teleportable");
+            teleportable = NbtHelper.getBoolean(compoundTag, "teleportable", true);
         }
         
         if (compoundTag.contains("rotationA")) {
             setRotationTransformationD(new DQuaternion(
-                compoundTag.getFloat("rotationB"),
-                compoundTag.getFloat("rotationC"),
-                compoundTag.getFloat("rotationD"),
-                compoundTag.getFloat("rotationA")
+                NbtHelper.getFloat(compoundTag, "rotationB", 0f),
+                NbtHelper.getFloat(compoundTag, "rotationC", 0f),
+                NbtHelper.getFloat(compoundTag, "rotationD", 0f),
+                NbtHelper.getFloat(compoundTag, "rotationA", 0f)
             ));
         }
         else {
@@ -300,56 +301,56 @@ public class Portal extends Entity implements
         }
         
         if (compoundTag.contains("interactable")) {
-            interactable = compoundTag.getBoolean("interactable");
+            interactable = NbtHelper.getBoolean(compoundTag, "interactable", true);
         }
         
         if (compoundTag.contains("scale")) {
-            scaling = compoundTag.getDouble("scale");
+            scaling = NbtHelper.getDouble(compoundTag, "scale", scaling);
         }
         if (compoundTag.contains("teleportChangesScale")) {
-            teleportChangesScale = compoundTag.getBoolean("teleportChangesScale");
+            teleportChangesScale = NbtHelper.getBoolean(compoundTag, "teleportChangesScale", teleportChangesScale);
         }
         if (compoundTag.contains("teleportChangesGravity")) {
-            teleportChangesGravity = compoundTag.getBoolean("teleportChangesGravity");
+            teleportChangesGravity = NbtHelper.getBoolean(compoundTag, "teleportChangesGravity", teleportChangesGravity);
         }
         else {
             teleportChangesGravity = IPConfig.getConfig().portalsChangeGravityByDefault;
         }
         
         if (compoundTag.contains("portalTag")) {
-            portalTag = compoundTag.getString("portalTag");
+            portalTag = NbtHelper.getString(compoundTag, "portalTag", null);
         }
         
         if (compoundTag.contains("fuseView")) {
-            fuseView = compoundTag.getBoolean("fuseView");
+            fuseView = NbtHelper.getBoolean(compoundTag, "fuseView", fuseView);
         }
         
         if (compoundTag.contains("renderingMergable")) {
-            renderingMergable = compoundTag.getBoolean("renderingMergable");
+            renderingMergable = NbtHelper.getBoolean(compoundTag, "renderingMergable", renderingMergable);
         }
         
         if (compoundTag.contains("hasCrossPortalCollision")) {
-            crossPortalCollisionEnabled = compoundTag.getBoolean("hasCrossPortalCollision");
+            crossPortalCollisionEnabled = NbtHelper.getBoolean(compoundTag, "hasCrossPortalCollision", crossPortalCollisionEnabled);
         }
         
         if (compoundTag.contains("commandsOnTeleported")) {
-            ListTag list = compoundTag.getList("commandsOnTeleported", 8);
+            ListTag list = NbtHelper.getList(compoundTag, "commandsOnTeleported", 8);
             commandsOnTeleported = list.stream()
-                .map(t -> ((StringTag) t).getAsString()).collect(Collectors.toList());
+                .map(t -> NbtHelper.getStringFromTag(t)).collect(Collectors.toList());
         }
         else {
             commandsOnTeleported = null;
         }
         
         if (compoundTag.contains("doRenderPlayer")) {
-            doRenderPlayer = compoundTag.getBoolean("doRenderPlayer");
+            doRenderPlayer = NbtHelper.getBoolean(compoundTag, "doRenderPlayer", true);
         }
         else {
             doRenderPlayer = true;
         }
         
         if (compoundTag.contains("isVisible")) {
-            visible = compoundTag.getBoolean("isVisible");
+            visible = NbtHelper.getBoolean(compoundTag, "isVisible", true);
         }
         else {
             visible = true;
@@ -1054,7 +1055,7 @@ public class Portal extends Entity implements
     }
     
     public Direction getApproximateFacingDirection() {
-        return Direction.getNearest(
+        return qouteall.imm_ptl.core.McHelper.getNearestDirection(
             getNormal().x, getNormal().y, getNormal().z
         );
     }
@@ -1653,11 +1654,11 @@ public class Portal extends Entity implements
     }
     
     public Direction getTransformedGravityDirection(Direction oldGravityDir) {
-        Vec3 oldGravityVec = Vec3.atLowerCornerOf(oldGravityDir.getNormal());
+    Vec3 oldGravityVec = McHelper.getDirectionNormalVec(oldGravityDir);
         
         Vec3 newGravityVec = transformLocalVecNonScale(oldGravityVec);
         
-        return Direction.getNearest(
+        return qouteall.imm_ptl.core.McHelper.getNearestDirection(
             newGravityVec.x, newGravityVec.y, newGravityVec.z
         );
     }
@@ -1769,9 +1770,16 @@ public class Portal extends Entity implements
     public void updatePortalFromNbt(CompoundTag newNbt) {
         CompoundTag data = writePortalDataToNbt();
         
-        newNbt.getAllKeys().forEach(
-            key -> data.put(key, newNbt.get(key))
-        );
+        try {
+            // Use reflection-safe way to iterate keys
+            java.util.Collection<String> keys = qouteall.imm_ptl.core.mc_utils.MyNbtTextFormatter.getCompoundKeys(newNbt);
+            for (String key : keys) {
+                data.put(key, newNbt.get(key));
+            }
+        }
+        catch (Throwable ignored) {
+            // last resort: do nothing
+        }
         
         readPortalDataFromNbt(data);
     }

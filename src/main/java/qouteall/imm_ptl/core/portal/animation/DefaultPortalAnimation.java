@@ -3,6 +3,7 @@ package qouteall.imm_ptl.core.portal.animation;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.nbt.CompoundTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import qouteall.imm_ptl.core.portal.Portal;
 import qouteall.imm_ptl.core.portal.PortalState;
 import qouteall.q_misc_util.Helper;
@@ -33,11 +34,11 @@ public class DefaultPortalAnimation {
     }
     
     public static DefaultPortalAnimation fromNbt(CompoundTag nbt) {
-        String c = nbt.getString("curve");
+        String c = NbtHelper.getString(nbt, "curve", "sine");
         TimingFunction timingFunction = TimingFunction.fromString(c);
-        int durationTicks = nbt.getInt("durationTicks");
-        boolean inverseScale = nbt.getBoolean("inverseScale");
-        long disableUntil = nbt.getLong("disableUntil");
+        int durationTicks = NbtHelper.getInt(nbt, "durationTicks", 10);
+        boolean inverseScale = NbtHelper.getBoolean(nbt, "inverseScale", false);
+        long disableUntil = NbtHelper.getLong(nbt, "disableUntil", 0L);
         
         return new DefaultPortalAnimation(timingFunction, durationTicks, inverseScale, disableUntil);
     }

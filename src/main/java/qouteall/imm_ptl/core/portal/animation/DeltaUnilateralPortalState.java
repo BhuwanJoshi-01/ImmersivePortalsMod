@@ -1,6 +1,7 @@
 package qouteall.imm_ptl.core.portal.animation;
 
 import net.minecraft.nbt.CompoundTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.Validate;
@@ -51,11 +52,11 @@ public record DeltaUnilateralPortalState(
     public static DeltaUnilateralPortalState fromTag(CompoundTag tag) {
         return new DeltaUnilateralPortalState(
             Helper.getVec3dOptional(tag, "offset"),
-            tag.contains("rotation") ? DQuaternion.fromTag(tag.getCompound("rotation")) : null,
+            tag.contains("rotation") ? DQuaternion.fromTag(NbtHelper.getCompound(tag, "rotation", new CompoundTag())) : null,
             tag.contains("sizeScalingX") ? new Vec3(
-                tag.getDouble("sizeScalingX"),
-                tag.getDouble("sizeScalingY"),
-                tag.contains("sizeScalingZ") ? tag.getDouble("sizeScalingZ") : 1
+                NbtHelper.getDouble(tag, "sizeScalingX", 0.0),
+                NbtHelper.getDouble(tag, "sizeScalingY", 0.0),
+                tag.contains("sizeScalingZ") ? NbtHelper.getDouble(tag, "sizeScalingZ", 1.0) : 1
             ) : null
         );
     }

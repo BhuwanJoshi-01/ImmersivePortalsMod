@@ -32,9 +32,9 @@ public class IntMatrix3 {
         Direction d1 = t.rotate(Direction.fromAxisAndDirection(Direction.Axis.X, Direction.AxisDirection.POSITIVE));
         Direction d2 = t.rotate(Direction.fromAxisAndDirection(Direction.Axis.Y, Direction.AxisDirection.POSITIVE));
         Direction d3 = t.rotate(Direction.fromAxisAndDirection(Direction.Axis.Z, Direction.AxisDirection.POSITIVE));
-        x = d1.getNormal();
-        y = d2.getNormal();
-        z = d3.getNormal();
+        x = McHelper.getDirectionNormalVec3i(d1);
+        y = McHelper.getDirectionNormalVec3i(d2);
+        z = McHelper.getDirectionNormalVec3i(d3);
     }
     
     // p * m  p is horizontal vector
@@ -54,7 +54,7 @@ public class IntMatrix3 {
     }
     
     public Direction transformDirection(Direction direction) {
-        BlockPos vec = transform(direction.getNormal());
+        BlockPos vec = transform(McHelper.getDirectionNormalVec3i(direction));
         return Direction.fromDelta(vec.getX(), vec.getY(), vec.getZ());
     }
     
@@ -100,9 +100,9 @@ public class IntMatrix3 {
     
     public DQuaternion toQuaternion() {
         return DQuaternion.matrixToQuaternion(
-            Vec3.atLowerCornerOf(x),
-            Vec3.atLowerCornerOf(y),
-            Vec3.atLowerCornerOf(z)
+            McHelper.getDirectionNormalVec(x),
+            McHelper.getDirectionNormalVec(y),
+            McHelper.getDirectionNormalVec(z)
         );
     }
 }

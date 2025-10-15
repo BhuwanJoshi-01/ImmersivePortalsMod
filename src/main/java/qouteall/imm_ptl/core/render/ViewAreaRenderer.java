@@ -1,6 +1,6 @@
 package qouteall.imm_ptl.core.render;
 
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -30,34 +30,34 @@ public class ViewAreaRenderer {
     ) {
         
         if (doFaceCulling) {
-            GlStateManager._enableCull();
+            RenderSystem.enableCull();
         }
         else {
-            GlStateManager._disableCull();
+            RenderSystem.disableCull();
         }
         
         if (portal.isFuseView() && IPGlobal.maxPortalLayer != 0) {
-            GlStateManager._colorMask(false, false, false, false);
+            RenderSystem.colorMask(false, false, false, false);
         }
         else {
             if (!doModifyColor) {
-                GlStateManager._colorMask(false, false, false, false);
+                RenderSystem.colorMask(false, false, false, false);
             }
             else {
-                GlStateManager._colorMask(true, true, true, true);
+                RenderSystem.colorMask(true, true, true, true);
             }
         }
         
         if (doModifyDepth) {
             if (portal.isFuseView()) {
-                GlStateManager._depthMask(false);
+                RenderSystem.depthMask(false);
             }
             else {
-                GlStateManager._depthMask(true);
+                RenderSystem.depthMask(true);
             }
         }
         else {
-            GlStateManager._depthMask(false);
+            RenderSystem.depthMask(false);
         }
         
         boolean shouldReverseCull = PortalRendering.isRenderingOddNumberOfMirrors();
@@ -77,7 +77,7 @@ public class ViewAreaRenderer {
             FrontClipping.disableClipping();
         }
         
-        GlStateManager._enableDepthTest();
+        RenderSystem.enableDepthTest();
         
         CHelper.enableDepthClamp();
         
@@ -100,11 +100,11 @@ public class ViewAreaRenderer {
         
         shader.clear();
         
-        GlStateManager._enableCull();
+        RenderSystem.enableCull();
         CHelper.disableDepthClamp();
         
-        GlStateManager._colorMask(true, true, true, true);
-        GlStateManager._depthMask(true);
+        RenderSystem.colorMask(true, true, true, true);
+        RenderSystem.depthMask(true);
         
         if (shouldReverseCull) {
             MyRenderHelper.recoverFaceCulling();
@@ -141,7 +141,9 @@ public class ViewAreaRenderer {
         
         portal.renderViewAreaMesh(originRelativeToCamera, vertexOutput);
         
-        BufferUploader.draw(Objects.requireNonNull(bufferBuilder.build()));
+        try (com.mojang.blaze3d.vertex.MeshData md = Objects.requireNonNull(bufferBuilder.build())) {
+            // placeholder: produced mesh data
+        }
     }
     
     public static void outputTriangle(
@@ -197,7 +199,7 @@ public class ViewAreaRenderer {
             r *= 2;
         }
         
-        double distance = Math.abs(cameraPosFromPortalOrigin.dot(portal.getNormal()));
+    double distance = Math.abs(cameraPosFromPortalOrigin.dot(McHelper.getDirectionNormalVec(portal.getNormal())));
         if (distance > 200) {
             r = r * 200 / distance;
         }

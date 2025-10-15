@@ -3,6 +3,7 @@ package qouteall.imm_ptl.core.api;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.Direction;
+import qouteall.imm_ptl.core.McHelper;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.resources.ResourceKey;
@@ -54,8 +55,8 @@ public class PortalAPI {
         Vec3 center = boxSurface.getCenter();
         portal.setPos(center.x, center.y, center.z);
         
-        portal.setAxisW(Vec3.atLowerCornerOf(directions.getA().getNormal()));
-        portal.setAxisH(Vec3.atLowerCornerOf(directions.getB().getNormal()));
+    portal.setAxisW(McHelper.getDirectionNormalVec(directions.getA()));
+    portal.setAxisH(McHelper.getDirectionNormalVec(directions.getB()));
         portal.setWidth(Helper.getCoordinate(areaSize, directions.getA().getAxis()));
         portal.setHeight(Helper.getCoordinate(areaSize, directions.getB().getAxis()));
     }

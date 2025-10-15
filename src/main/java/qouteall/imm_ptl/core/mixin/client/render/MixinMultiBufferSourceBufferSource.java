@@ -1,6 +1,6 @@
 package qouteall.imm_ptl.core.mixin.client.render;
 
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,7 +19,7 @@ public class MixinMultiBufferSourceBufferSource {
     private void onBeginDraw(RenderType layer, CallbackInfo ci) {
         if (PortalRendering.isRenderingOddNumberOfMirrors()) {
             RenderStates.shouldForceDisableCull = true;
-            GlStateManager._disableCull();
+            RenderSystem.disableCull();
         }
     }
     
@@ -30,7 +30,7 @@ public class MixinMultiBufferSourceBufferSource {
     private void onEndDraw(RenderType layer, CallbackInfo ci) {
         if (RenderStates.shouldForceDisableCull) {
             RenderStates.shouldForceDisableCull = false;
-            GlStateManager._enableCull();
+            RenderSystem.enableCull();
         }
     }
 }

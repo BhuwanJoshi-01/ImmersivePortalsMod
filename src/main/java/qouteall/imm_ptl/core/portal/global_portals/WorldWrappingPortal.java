@@ -59,7 +59,8 @@ public class WorldWrappingPortal extends GlobalTrackedPortal {
         int zoneId,
         boolean isInward
     ) {
-        WorldWrappingPortal portal = WorldWrappingPortal.ENTITY_TYPE.create(serverWorld);
+    WorldWrappingPortal portal = WorldWrappingPortal.ENTITY_TYPE.create(serverWorld, net.minecraft.world.entity.EntitySpawnType.MOB_SUMMONED);
+        WorldWrappingPortal portal = WorldWrappingPortal.ENTITY_TYPE.create(serverWorld, net.minecraft.world.entity.EntitySpawnType.MOB_SUMMONED);
         portal.isInward = isInward;
         portal.zoneId = zoneId;
         

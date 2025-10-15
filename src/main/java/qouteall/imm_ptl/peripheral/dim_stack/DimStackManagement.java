@@ -178,7 +178,9 @@ public class DimStackManagement {
     public static void onDimensionStackCommandExecute(
         ServerPlayer player
     ) {
-        List<String> dimIdList = collectDimStackCandidateWhenServerRunning(player.server)
+    MinecraftServer srv = player.getServer();
+    if (srv == null) return List.of();
+    List<String> dimIdList = collectDimStackCandidateWhenServerRunning(srv)
             .stream().map(k -> k.location().toString()).toList();
         
         McRemoteProcedureCall.tellClientToInvoke(

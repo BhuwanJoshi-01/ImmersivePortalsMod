@@ -130,20 +130,20 @@ public class BlockPortalShape {
         Direction[] directions = Helper.getAnotherFourDirections(axis);
         frameAreaWithoutCorner = area.stream().flatMap(
             blockPos -> Stream.of(
-                blockPos.offset(directions[0].getNormal()),
-                blockPos.offset(directions[1].getNormal()),
-                blockPos.offset(directions[2].getNormal()),
-                blockPos.offset(directions[3].getNormal())
+                blockPos.offset(McHelper.getDirectionNormalVec3i(directions[0])),
+                blockPos.offset(McHelper.getDirectionNormalVec3i(directions[1])),
+                blockPos.offset(McHelper.getDirectionNormalVec3i(directions[2])),
+                blockPos.offset(McHelper.getDirectionNormalVec3i(directions[3]))
             )
         ).filter(
             blockPos -> !area.contains(blockPos)
         ).collect(Collectors.toSet());
         
         BlockPos[] cornerOffsets = {
-            new BlockPos(directions[0].getNormal()).offset(directions[1].getNormal()),
-            new BlockPos(directions[1].getNormal()).offset(directions[2].getNormal()),
-            new BlockPos(directions[2].getNormal()).offset(directions[3].getNormal()),
-            new BlockPos(directions[3].getNormal()).offset(directions[0].getNormal())
+            new BlockPos(McHelper.getDirectionNormalVec3i(directions[0])).offset(McHelper.getDirectionNormalVec3i(directions[1])),
+            new BlockPos(McHelper.getDirectionNormalVec3i(directions[1])).offset(McHelper.getDirectionNormalVec3i(directions[2])),
+            new BlockPos(McHelper.getDirectionNormalVec3i(directions[2])).offset(McHelper.getDirectionNormalVec3i(directions[3])),
+            new BlockPos(McHelper.getDirectionNormalVec3i(directions[3])).offset(McHelper.getDirectionNormalVec3i(directions[0]))
         };
         
         frameAreaWithCorner = area.stream().flatMap(
@@ -371,15 +371,12 @@ public class BlockPortalShape {
         Direction wDirection = perpendicularDirections.getA();
         Direction hDirection = perpendicularDirections.getB();
         
-        portal.setAxisW(Vec3.atLowerCornerOf(wDirection.getNormal()));
-        portal.setAxisH(Vec3.atLowerCornerOf(hDirection.getNormal()));
+    portal.setAxisW(McHelper.getDirectionNormalVec(wDirection));
+    portal.setAxisH(McHelper.getDirectionNormalVec(hDirection));
         portal.setWidth(Helper.getCoordinate(innerAreaBox.getSize(), wDirection.getAxis()));
         portal.setHeight(Helper.getCoordinate(innerAreaBox.getSize(), hDirection.getAxis()));
         
-        Vec3 offset = Vec3.atLowerCornerOf(
-            Direction.get(Direction.AxisDirection.POSITIVE, axis)
-                .getNormal()
-        ).scale(0.5);
+        Vec3 offset = McHelper.getDirectionNormalVec(Direction.get(Direction.AxisDirection.POSITIVE, axis)).scale(0.5);
         
         if (isRectangle()) {
             portal.setPortalShapeToDefault();

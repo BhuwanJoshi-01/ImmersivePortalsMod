@@ -1,5 +1,8 @@
 package qouteall.q_misc_util.my_util;
 
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
+import qouteall.imm_ptl.core.McHelper;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -52,9 +55,9 @@ public class IntBox {
     public IntBox getExpanded(Direction.Axis axis, int n) {
         return expandOrShrink(
             Helper.scale(
-                Direction.get(
-                    Direction.AxisDirection.POSITIVE, axis
-                ).getNormal(),
+                McHelper.getDirectionNormalVec3i(
+                    Direction.get(Direction.AxisDirection.POSITIVE, axis)
+                ),
                 n
             )
         );
@@ -64,12 +67,12 @@ public class IntBox {
         if (direction.getAxisDirection() == Direction.AxisDirection.POSITIVE) {
             return new IntBox(
                 l,
-                h.offset(Helper.scale(direction.getNormal(), n))
+                h.offset(Helper.scale(McHelper.getDirectionNormalVec3i(direction), n))
             );
         }
         else {
             return new IntBox(
-                l.offset(Helper.scale(direction.getNormal(), n)),
+                l.offset(Helper.scale(McHelper.getDirectionNormalVec3i(direction), n)),
                 h
             );
         }
@@ -503,14 +506,14 @@ public class IntBox {
     public static IntBox fromTag(CompoundTag tag) {
         return new IntBox(
             new BlockPos(
-                tag.getInt("lX"),
-                tag.getInt("lY"),
-                tag.getInt("lZ")
+                NbtHelper.getInt(tag, "lX", 0),
+                NbtHelper.getInt(tag, "lY", 0),
+                NbtHelper.getInt(tag, "lZ", 0)
             ),
             new BlockPos(
-                tag.getInt("hX"),
-                tag.getInt("hY"),
-                tag.getInt("hZ")
+                NbtHelper.getInt(tag, "hX", 0),
+                NbtHelper.getInt(tag, "hY", 0),
+                NbtHelper.getInt(tag, "hZ", 0)
             )
         );
     }

@@ -1,7 +1,8 @@
 package qouteall.imm_ptl.core.mixin.client.render.shader;
 
 import com.mojang.blaze3d.preprocessor.GlslPreprocessor;
-import com.mojang.blaze3d.shaders.Program;
+import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.client.renderer.ShaderType;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.Validate;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,19 +17,19 @@ import java.io.InputStream;
 import java.nio.charset.Charset;
 import java.util.Objects;
 
-@Mixin(value = Program.class)
+@Mixin(value = ShaderInstance.class)
 public class MixinProgram {
     // The redirect uses method arguments.
     // Iris also injects that method and uses local capture, so cannot overwrite.
-    private static final ThreadLocal<Program.Type> ip_programType = new ThreadLocal<>();
+    private static final ThreadLocal<ShaderType> ip_programType = new ThreadLocal<>();
     private static final ThreadLocal<String> ip_programName = new ThreadLocal<>();
     
     @Inject(
-        method = "compileShaderInternal",
+        method = "compileShader",
         at = @At("HEAD")
     )
-    private static void onBeginCompileShaderInternal(
-        Program.Type type, String name, InputStream shaderData,
+    private static void onBeginCompileShader(
+        ShaderType type, String name, InputStream shaderData,
         String sourceName, GlslPreprocessor preprocessor, CallbackInfoReturnable<Integer> cir
     ) {
         Validate.isTrue(ip_programType.get() == null);
@@ -38,11 +39,11 @@ public class MixinProgram {
     }
     
     @Inject(
-        method = "compileShaderInternal",
+        method = "compileShader",
         at = @At("RETURN")
     )
-    private static void onEndCompileShaderInternal(
-        Program.Type type, String name, InputStream shaderData,
+    private static void onEndCompileShader(
+        ShaderType type, String name, InputStream shaderData,
         String sourceName, GlslPreprocessor preprocessor, CallbackInfoReturnable<Integer> cir
     ) {
         Validate.isTrue(ip_programType.get() == type);
@@ -52,7 +53,7 @@ public class MixinProgram {
     }
     
     @Redirect(
-        method = "compileShaderInternal",
+        method = "compileShader",
         at = @At(
             value = "INVOKE",
             target = "Lorg/apache/commons/io/IOUtils;toString(Ljava/io/InputStream;Ljava/nio/charset/Charset;)Ljava/lang/String;",
@@ -63,7 +64,7 @@ public class MixinProgram {
         InputStream inputStream, Charset charset
     ) throws IOException {
         String shaderCode = IOUtils.toString(inputStream, charset);
-        Program.Type type = ip_programType.get();
+        ShaderType type = ip_programType.get();
         String name = ip_programName.get();
         Validate.notNull(type);
         Validate.notNull(name);

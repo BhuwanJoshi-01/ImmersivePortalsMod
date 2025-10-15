@@ -5,7 +5,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexBuffer;
+import com.mojang.blaze3d.buffers.GpuBuffer;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -108,19 +108,19 @@ public abstract class MixinLevelRenderer implements IEWorldRenderer {
     
     @Shadow
     @Nullable
-    private VertexBuffer starBuffer;
+    private GpuBuffer starBuffer;
     
     @Shadow
     @Nullable
-    private VertexBuffer skyBuffer;
+    private GpuBuffer skyBuffer;
     
     @Shadow
     @Nullable
-    private VertexBuffer darkBuffer;
+    private GpuBuffer darkBuffer;
     
     @Shadow
     @Nullable
-    private VertexBuffer cloudBuffer;
+    private GpuBuffer cloudBuffer;
     
     @Shadow
     protected abstract void deinitTransparency();

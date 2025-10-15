@@ -70,7 +70,7 @@ public class OverlayRendering {
     }
     
     public static List<BakedQuad> getQuads(BakedModel model, BlockState blockState, Vec3 portalNormal) {
-        Direction facing = Direction.getNearest(portalNormal.x, portalNormal.y, portalNormal.z);
+    Direction facing = qouteall.imm_ptl.core.McHelper.getNearestDirection(portalNormal.x, portalNormal.y, portalNormal.z);
         
         List<BakedQuad> result = new ArrayList<>();
         
@@ -123,7 +123,7 @@ public class OverlayRendering {
         
         matrixStack.pushPose();
         
-        Vec3 offset = portal.getNormal().scale(overlay.offset());
+    Vec3 offset = McHelper.getDirectionNormalVec(portal.getNormal()).scale(overlay.offset());
         
         Vec3 pos = portal.position();
         
@@ -133,7 +133,7 @@ public class OverlayRendering {
         RenderType renderLayer = Sheets.translucentCullBlockSheet();
         VertexConsumer buffer = vertexConsumerProvider.getBuffer(renderLayer);
         
-        List<BakedQuad> quads = getQuads(model, blockState, portal.getNormal());
+    List<BakedQuad> quads = getQuads(model, blockState, McHelper.getDirectionNormalVec(portal.getNormal()));
         
         random.setSeed(0);
         

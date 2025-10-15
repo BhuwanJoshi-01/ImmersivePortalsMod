@@ -6,6 +6,7 @@ import com.mojang.math.OctahedralGroup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import qouteall.imm_ptl.core.McHelper;
 import net.minecraft.world.level.block.Rotation;
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.NotNull;
@@ -64,9 +65,9 @@ public enum AARotation {
         this.transformedX = transformedX;
         this.transformedY = dirCrossProduct(transformedZ, transformedX);
         matrix = new IntMatrix3(
-            this.transformedX.getNormal(),
-            this.transformedY.getNormal(),
-            this.transformedZ.getNormal()
+            McHelper.getDirectionNormalVec3i(this.transformedX),
+            McHelper.getDirectionNormalVec3i(this.transformedY),
+            McHelper.getDirectionNormalVec3i(this.transformedZ)
         );
         quaternion = matrix.toQuaternion();
     }
@@ -76,7 +77,7 @@ public enum AARotation {
     }
     
     public Direction transformDirection(Direction direction) {
-        BlockPos transformedVec = transform(direction.getNormal());
+        BlockPos transformedVec = transform(McHelper.getDirectionNormalVec3i(direction));
         return Direction.fromDelta(
             transformedVec.getX(),
             transformedVec.getY(),

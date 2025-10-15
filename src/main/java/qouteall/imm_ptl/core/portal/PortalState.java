@@ -1,6 +1,9 @@
 package qouteall.imm_ptl.core.portal;
 
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
+
 import net.minecraft.nbt.CompoundTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -101,17 +104,17 @@ public class PortalState {
     }
     
     public static PortalState fromTag(CompoundTag tag) {
-        ResourceKey<Level> fromWorld = Helper.dimIdToKey(tag.getString("fromWorld"));
-        ResourceKey<Level> toWorld = Helper.dimIdToKey(tag.getString("toWorld"));
+    ResourceKey<Level> fromWorld = Helper.dimIdToKey(NbtHelper.getString(tag, "fromWorld", ""));
+    ResourceKey<Level> toWorld = Helper.dimIdToKey(NbtHelper.getString(tag, "toWorld", ""));
         Vec3 fromPos = Helper.getVec3d(tag, "fromPos");
         Vec3 toPos = Helper.getVec3d(tag, "toPos");
-        double scaling = tag.getDouble("scaling");
-        double width = tag.getDouble("width");
-        double height = tag.getDouble("height");
-        double thickness = tag.getDouble("thickness");
-        DQuaternion rotation = DQuaternion.fromTag(tag.getCompound("rotation"));
-        DQuaternion orientation = DQuaternion.fromTag(tag.getCompound("orientation"));
-        boolean isMirror = tag.getBoolean("isMirror");
+            double scaling = NbtHelper.getDouble(tag, "scaling", 1.0);
+            double width = NbtHelper.getDouble(tag, "width", 0.0);
+            double height = NbtHelper.getDouble(tag, "height", 0.0);
+            double thickness = NbtHelper.getDouble(tag, "thickness", 0.0);
+            DQuaternion rotation = DQuaternion.fromTag(NbtHelper.getCompound(tag, "rotation", new CompoundTag()));
+            DQuaternion orientation = DQuaternion.fromTag(NbtHelper.getCompound(tag, "orientation", new CompoundTag()));
+    boolean isMirror = NbtHelper.getBoolean(tag, "isMirror", false);
         return new PortalState(
             fromWorld, fromPos, toWorld, toPos, scaling, rotation, orientation,
             width, height, thickness, isMirror

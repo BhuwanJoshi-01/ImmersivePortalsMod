@@ -1,6 +1,7 @@
 package qouteall.imm_ptl.core.portal.animation;
 
 import net.minecraft.nbt.CompoundTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.phys.Vec3;
@@ -32,9 +33,9 @@ public class NormalAnimation implements PortalAnimationDriver {
         TimingFunction timingFunction
     ) {
         public static Phase fromTag(CompoundTag tag) {
-            long durationTicks = tag.getLong("durationTicks");
-            DeltaUnilateralPortalState delta = DeltaUnilateralPortalState.fromTag(tag.getCompound("delta"));
-            TimingFunction timingFunction = TimingFunction.fromString(tag.getString("timingFunction"));
+            long durationTicks = NbtHelper.getLong(tag, "durationTicks", 0L);
+            DeltaUnilateralPortalState delta = DeltaUnilateralPortalState.fromTag(NbtHelper.getCompound(tag, "delta", new CompoundTag()));
+            TimingFunction timingFunction = TimingFunction.fromString(NbtHelper.getString(tag, "timingFunction", ""));
             return new Phase(durationTicks, delta, timingFunction);
         }
         
@@ -113,18 +114,18 @@ public class NormalAnimation implements PortalAnimationDriver {
     }
     
     private static NormalAnimation deserialize(CompoundTag compoundTag) {
-        UnilateralPortalState initialState = UnilateralPortalState.fromTag(compoundTag.getCompound("initialState"));
+    UnilateralPortalState initialState = UnilateralPortalState.fromTag(NbtHelper.getCompound(compoundTag, "initialState", new CompoundTag()));
         
         List<Phase> phases = Helper.listTagToList(
             Helper.getCompoundList(compoundTag, "phases"),
             Phase::fromTag
         );
         
-        long startingGameTime = compoundTag.getLong("startingGameTime");
+    long startingGameTime = NbtHelper.getLong(compoundTag, "startingGameTime", 0L);
         
-        int loopCount = compoundTag.getInt("loopCount");
+    int loopCount = NbtHelper.getInt(compoundTag, "loopCount", 1);
         
-        boolean isBuilding = compoundTag.getBoolean("isBuilding");
+    boolean isBuilding = NbtHelper.getBoolean(compoundTag, "isBuilding", false);
         
         if (!isBuilding) {
             if (phases.isEmpty() || loopCount < 0) {

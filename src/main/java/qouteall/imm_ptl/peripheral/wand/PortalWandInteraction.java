@@ -236,7 +236,7 @@ public class PortalWandInteraction {
             }
         }
         
-        Portal portal = Portal.ENTITY_TYPE.create(McHelper.getServerWorld(firstSideDimension));
+    Portal portal = Portal.ENTITY_TYPE.create(McHelper.getServerWorld(firstSideDimension), net.minecraft.world.entity.EntitySpawnType.MOB_SUMMONED);
         Validate.notNull(portal);
         portal.setOriginPos(
             firstSideLeftBottom
@@ -411,7 +411,9 @@ public class PortalWandInteraction {
     }
     
     private static void handleFinishDrag(ServerPlayer player) {
-        DraggingSession session = of(player.server).draggingSessionMap.remove(player);
+    MinecraftServer srv = player.getServer();
+    if (srv == null) return null;
+    DraggingSession session = of(srv).draggingSessionMap.remove(player);
         
         if (session == null) {
             return;
@@ -425,7 +427,9 @@ public class PortalWandInteraction {
     }
     
     private static void handleUndoDrag(ServerPlayer player) {
-        PortalWandInteraction portalWandInteraction = of(player.server);
+    MinecraftServer srv = player.getServer();
+    if (srv == null) return null;
+    PortalWandInteraction portalWandInteraction = of(srv);
         DraggingSession session = portalWandInteraction.draggingSessionMap.get(player);
         
         if (session == null) {
@@ -450,7 +454,9 @@ public class PortalWandInteraction {
     private static void handleDraggingRequest(
         ServerPlayer player, UUID portalId, Vec3 cursorPos, DraggingInfo draggingInfo, Portal portal
     ) {
-        PortalWandInteraction portalWandInteraction = of(player.server);
+    MinecraftServer srv = player.getServer();
+    if (srv == null) return null;
+    PortalWandInteraction portalWandInteraction = of(srv);
         
         DraggingSession session = portalWandInteraction.draggingSessionMap.get(player);
         
@@ -544,7 +550,9 @@ public class PortalWandInteraction {
     }
     
     public static boolean isDragging(ServerPlayer player) {
-        return of(player.server).draggingSessionMap.containsKey(player);
+    MinecraftServer srv = player.getServer();
+    if (srv == null) return false;
+    return of(srv).draggingSessionMap.containsKey(player);
     }
     
     @Nullable
@@ -816,7 +824,7 @@ public class PortalWandInteraction {
             return;
         }
         
-        Portal portal = Portal.ENTITY_TYPE.create(player.level());
+    Portal portal = Portal.ENTITY_TYPE.create(player.level(), net.minecraft.world.entity.EntitySpawnType.MOB_SUMMONED);
         assert portal != null;
         
         portal.readPortalDataFromNbt(copyingSession.portalData);

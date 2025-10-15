@@ -40,6 +40,7 @@ import net.minecraft.world.level.storage.LevelStorageSource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.core.Direction;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.NotNull;
@@ -92,6 +93,48 @@ public class McHelper {
     
     public static ResourceLocation newResourceLocation(String a) {
         return ResourceLocation.parse(a);
+    }
+
+    // Direction helper for migrations where Direction.getNearest signature changed.
+    // Chooses the cardinal direction whose axis has the largest absolute component.
+    public static Direction getNearestDirection(double x, double y, double z) {
+        double ax = Math.abs(x);
+        double ay = Math.abs(y);
+        double az = Math.abs(z);
+
+        if (ax >= ay && ax >= az) {
+            return x >= 0 ? Direction.EAST : Direction.WEST;
+        }
+        else if (ay >= ax && ay >= az) {
+            return y >= 0 ? Direction.UP : Direction.DOWN;
+        }
+        else {
+            return z >= 0 ? Direction.SOUTH : Direction.NORTH;
+        }
+    }
+
+    // Return a Vec3 representing the direction's normal (unit vector)
+    public static Vec3 getDirectionNormalVec(net.minecraft.core.Direction d) {
+        return switch (d) {
+            case DOWN -> new Vec3(0, -1, 0);
+            case UP -> new Vec3(0, 1, 0);
+            case NORTH -> new Vec3(0, 0, -1);
+            case SOUTH -> new Vec3(0, 0, 1);
+            case WEST -> new Vec3(-1, 0, 0);
+            case EAST -> new Vec3(1, 0, 0);
+        };
+    }
+
+    // Return an integer vector (Vec3i) representing the direction's normal
+    public static net.minecraft.core.Vec3i getDirectionNormalVec3i(net.minecraft.core.Direction d) {
+        return switch (d) {
+            case DOWN -> new net.minecraft.core.Vec3i(0, -1, 0);
+            case UP -> new net.minecraft.core.Vec3i(0, 1, 0);
+            case NORTH -> new net.minecraft.core.Vec3i(0, 0, -1);
+            case SOUTH -> new net.minecraft.core.Vec3i(0, 0, 1);
+            case WEST -> new net.minecraft.core.Vec3i(-1, 0, 0);
+            case EAST -> new net.minecraft.core.Vec3i(1, 0, 0);
+        };
     }
     
     @Deprecated

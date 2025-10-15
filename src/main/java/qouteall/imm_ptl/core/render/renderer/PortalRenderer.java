@@ -1,6 +1,6 @@
 package qouteall.imm_ptl.core.render.renderer;
 
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.systems.RenderSystem;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.fabricmc.fabric.api.event.Event;
@@ -225,7 +225,7 @@ public abstract class PortalRenderer {
         
         PortalRendering.onEndPortalWorldRendering();
         
-        GlStateManager._enableDepthTest();
+        RenderSystem.enableDepthTest();
         
         MyRenderHelper.restoreViewPort();
         

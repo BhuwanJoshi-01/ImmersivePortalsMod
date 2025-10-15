@@ -16,6 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Unit;
@@ -1694,8 +1695,8 @@ public class Mesh2D {
     }
     
     public static @Nullable Mesh2D fromTag(CompoundTag tag) {
-        ListTag pointCoords = tag.getList("pointCoords", Tag.TAG_DOUBLE);
-        ListTag triangles = tag.getList("triangles", Tag.TAG_INT);
+    ListTag pointCoords = NbtHelper.getList(tag, "pointCoords", Tag.TAG_DOUBLE);
+    ListTag triangles = NbtHelper.getList(tag, "triangles", Tag.TAG_INT);
         
         if (pointCoords.isEmpty() || pointCoords.size() % 2 != 0) {
             return null;

@@ -1,10 +1,13 @@
 package qouteall.imm_ptl.core.portal.animation;
 
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import org.apache.commons.lang3.Validate;
@@ -65,17 +68,17 @@ public class PortalAnimation {
     
     public void readFromTag(CompoundTag tag) {
         if (tag.contains("animation")) {
-            defaultAnimation = DefaultPortalAnimation.fromNbt(tag.getCompound("animation"));
+            defaultAnimation = DefaultPortalAnimation.fromNbt(NbtHelper.getCompound(tag, "animation", new CompoundTag()));
         }
         else if (tag.contains("defaultAnimation")) {
-            defaultAnimation = DefaultPortalAnimation.fromNbt(tag.getCompound("defaultAnimation"));
+            defaultAnimation = DefaultPortalAnimation.fromNbt(NbtHelper.getCompound(tag, "defaultAnimation", new CompoundTag()));
         }
         else {
             defaultAnimation = DefaultPortalAnimation.createDefault();
         }
         
         if (tag.contains("thisSideAnimations")) {
-            ListTag listTag = tag.getList("thisSideAnimations", 10);
+            ListTag listTag = NbtHelper.getList(tag, "thisSideAnimations", 10);
             thisSideAnimations = Helper.listTagToList(listTag, PortalAnimationDriver::fromTag);
         }
         else {
@@ -83,7 +86,7 @@ public class PortalAnimation {
         }
         
         if (tag.contains("otherSideAnimations")) {
-            ListTag listTag = tag.getList("otherSideAnimations", 10);
+            ListTag listTag = NbtHelper.getList(tag, "otherSideAnimations", 10);
             otherSideAnimations = Helper.listTagToList(listTag, PortalAnimationDriver::fromTag);
         }
         else {
@@ -91,42 +94,42 @@ public class PortalAnimation {
         }
         
         if (tag.contains("pauseTime")) {
-            pauseTime = tag.getLong("pauseTime");
+            pauseTime = NbtHelper.getLong(tag, "pauseTime", 0L);
         }
         else {
             pauseTime = 0;
         }
         
         if (tag.contains("timeOffset")) {
-            timeOffset = tag.getLong("timeOffset");
+            timeOffset = NbtHelper.getLong(tag, "timeOffset", 0L);
         }
         else {
             timeOffset = 0;
         }
         
         if (tag.contains("thisSideReferenceState")) {
-            thisSideReferenceState = UnilateralPortalState.fromTag(tag.getCompound("thisSideReferenceState"));
+            thisSideReferenceState = UnilateralPortalState.fromTag(NbtHelper.getCompound(tag, "thisSideReferenceState", new CompoundTag()));
         }
         else {
             thisSideReferenceState = null;
         }
         
         if (tag.contains("otherSideReferenceState")) {
-            otherSideReferenceState = UnilateralPortalState.fromTag(tag.getCompound("otherSideReferenceState"));
+            otherSideReferenceState = UnilateralPortalState.fromTag(NbtHelper.getCompound(tag, "otherSideReferenceState", new CompoundTag()));
         }
         else {
             otherSideReferenceState = null;
         }
         
         if (tag.contains("pausedThisSideState")) {
-            pausedThisSideState = UnilateralPortalState.fromTag(tag.getCompound("pausedThisSideState"));
+            pausedThisSideState = UnilateralPortalState.fromTag(NbtHelper.getCompound(tag, "pausedThisSideState", new CompoundTag()));
         }
         else {
             pausedThisSideState = null;
         }
         
         if (tag.contains("pausedOtherSideState")) {
-            pausedOtherSideState = UnilateralPortalState.fromTag(tag.getCompound("pausedOtherSideState"));
+            pausedOtherSideState = UnilateralPortalState.fromTag(NbtHelper.getCompound(tag, "pausedOtherSideState", new CompoundTag()));
         }
         else {
             pausedOtherSideState = null;

@@ -1,6 +1,6 @@
 package qouteall.imm_ptl.core.mixin.client.render;
 
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,28 +11,28 @@ import qouteall.imm_ptl.core.IPGlobal;
 import qouteall.imm_ptl.core.render.context_management.RenderStates;
 import qouteall.imm_ptl.core.render.optimization.GLResourceCache;
 
-@Mixin(value = GlStateManager.class, remap = false)
+@Mixin(value = RenderSystem.class, remap = false)
 public abstract class MixinGlStateManager {
     
     @Shadow
-    public static void _disableCull() {
+    public static void disableCull() {
         throw new RuntimeException();
     }
     
     @Inject(
-        method = "Lcom/mojang/blaze3d/platform/GlStateManager;_enableCull()V",
+        method = "Lcom/mojang/blaze3d/systems/RenderSystem;enableCull()V",
         at = @At("HEAD"),
         cancellable = true
     )
     private static void onEnableCull(CallbackInfo ci) {
         if (RenderStates.shouldForceDisableCull) {
-            _disableCull();
+            disableCull();
             ci.cancel();
         }
     }
     
     @Inject(
-        method = "Lcom/mojang/blaze3d/platform/GlStateManager;_glGenBuffers()I",
+        method = "Lcom/mojang/blaze3d/systems/RenderSystem;glGenBuffers()I",
         at = @At("HEAD"),
         cancellable = true
     )
@@ -44,7 +44,7 @@ public abstract class MixinGlStateManager {
     }
     
     @Inject(
-        method = "Lcom/mojang/blaze3d/platform/GlStateManager;_glGenVertexArrays()I",
+        method = "Lcom/mojang/blaze3d/systems/RenderSystem;glGenVertexArrays()I",
         at = @At("HEAD"),
         cancellable = true
     )

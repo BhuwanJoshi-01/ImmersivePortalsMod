@@ -56,13 +56,16 @@ public class ImmPtlChunkTracking {
     
     // if the player object is recreated, pass in the old player object
     public static void removePlayerFromChunkTrackersAndEntityTrackers(ServerPlayer oldPlayer) {
-        for (ServerLevel world : oldPlayer.server.getAllLevels()) {
-            ServerChunkCache chunkManager = world.getChunkSource();
-            IEChunkMap storage =
-                (IEChunkMap) chunkManager.chunkMap;
-            storage.ip_onPlayerUnload(oldPlayer);
+        MinecraftServer oldServer = oldPlayer.getServer();
+        if (oldServer != null) {
+            for (ServerLevel world : oldServer.getAllLevels()) {
+                ServerChunkCache chunkManager = world.getChunkSource();
+                IEChunkMap storage =
+                    (IEChunkMap) chunkManager.chunkMap;
+                storage.ip_onPlayerUnload(oldPlayer);
+            }
         }
-        
+
         forceRemovePlayer(oldPlayer);
     }
     
@@ -154,7 +157,10 @@ public class ImmPtlChunkTracking {
         // (not sending chunk packet disallows entity tracking)
         // we need to send add entity packet early,
         // otherwise player will fall when standing on cross-portal-collision when logging in
-        EntitySync.update(player.server);
+        MinecraftServer srv = player.getServer();
+        if (srv != null) {
+            EntitySync.update(srv);
+        }
     }
     
     public static void updateForPlayer(ServerPlayer player) {
@@ -172,8 +178,11 @@ public class ImmPtlChunkTracking {
         
         chunkLoaders.addAll(playerInfo.additionalChunkLoaders);
         
-        MinecraftServer server = player.server;
-        
+        MinecraftServer server = player.getServer();
+        if (server == null) {
+            return;
+        }
+
         for (ChunkLoader chunkLoader : chunkLoaders) {
             ResourceKey<Level> dimension = chunkLoader.dimension();
             var chunkRecordMap = getDimChunkWatchRecords(dimension);

@@ -49,7 +49,7 @@ public abstract class MixinRenderTarget implements IEFrameBuffer {
         method = "createBuffers",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/mojang/blaze3d/platform/GlStateManager;_texImage2D(IIIIIIIILjava/nio/IntBuffer;)V",
+            target = "Lcom/mojang/blaze3d/systems/RenderSystem;glTexImage2D(IIIIIIIILjava/nio/IntBuffer;)V",
             remap = false
         )
     )
@@ -102,7 +102,7 @@ public abstract class MixinRenderTarget implements IEFrameBuffer {
         method = "createBuffers",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/mojang/blaze3d/platform/GlStateManager;_glFramebufferTexture2D(IIIII)V",
+            target = "Lcom/mojang/blaze3d/systems/RenderSystem;glFramebufferTexture2D(IIIII)V",
             remap = false
         )
     )

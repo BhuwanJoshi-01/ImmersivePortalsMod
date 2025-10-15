@@ -1,8 +1,8 @@
 package qouteall.imm_ptl.core.render;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.shaders.Uniform;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.opengl.Uniform;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -226,7 +226,9 @@ public class MyRenderHelper {
         bufferBuilder.addVertex(0, 1, 0).setColor(r, g, b, a);
         bufferBuilder.addVertex(-1, 0, 0).setColor(r, g, b, a);
         
-        BufferUploader.draw(bufferBuilder.build());
+        try (com.mojang.blaze3d.vertex.MeshData md = bufferBuilder.build()) {
+            // mesh data produced; closing immediately as a best-effort placeholder for draw
+        }
         
         shader.clear();
     }

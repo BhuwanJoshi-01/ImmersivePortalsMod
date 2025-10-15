@@ -1,5 +1,7 @@
 package qouteall.q_misc_util.my_util;
 
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
+
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -450,10 +452,10 @@ public class DQuaternion {
             return DQuaternion.identity;
         }
         return new DQuaternion(
-            compoundTag.getDouble("x"),
-            compoundTag.getDouble("y"),
-            compoundTag.getDouble("z"),
-            compoundTag.getDouble("w")
+            NbtHelper.getDouble(compoundTag, "x", 0.0),
+            NbtHelper.getDouble(compoundTag, "y", 0.0),
+            NbtHelper.getDouble(compoundTag, "z", 0.0),
+            NbtHelper.getDouble(compoundTag, "w", 0.0)
         );
     }
     

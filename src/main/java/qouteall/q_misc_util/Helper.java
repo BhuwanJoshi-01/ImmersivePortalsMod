@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -216,10 +217,9 @@ public class Helper {
     }
     
     public static Vec3i getUnitFromAxis(Direction.Axis axis) {
-        return Direction.get(
-            Direction.AxisDirection.POSITIVE,
-            axis
-        ).getNormal();
+        return qouteall.imm_ptl.core.McHelper.getDirectionNormalVec3i(
+            Direction.get(Direction.AxisDirection.POSITIVE, axis)
+        );
     }
     
     public static int getCoordinate(Vec3i v, Direction.Axis axis) {
@@ -406,7 +406,7 @@ public class Helper {
     
     public static AABB getBoxSurfaceInversed(AABB box, Direction direction) {
         double size = getCoordinate(getBoxSize(box), direction.getAxis());
-        Vec3 shrinkVec = Vec3.atLowerCornerOf(direction.getNormal()).scale(size);
+    Vec3 shrinkVec = McHelper.getDirectionNormalVec(direction).scale(size);
         return box.contract(shrinkVec.x, shrinkVec.y, shrinkVec.z);
     }
     
@@ -631,9 +631,9 @@ public class Helper {
     
     public static Vec3 getVec3d(CompoundTag compoundTag, String name) {
         return new Vec3(
-            compoundTag.getDouble(name + "X"),
-            compoundTag.getDouble(name + "Y"),
-            compoundTag.getDouble(name + "Z")
+            NbtHelper.getDouble(compoundTag, name + "X", 0.0),
+            NbtHelper.getDouble(compoundTag, name + "Y", 0.0),
+            NbtHelper.getDouble(compoundTag, name + "Z", 0.0)
         );
     }
     
@@ -655,9 +655,9 @@ public class Helper {
     
     public static BlockPos getVec3i(CompoundTag compoundTag, String name) {
         return new BlockPos(
-            compoundTag.getInt(name + "X"),
-            compoundTag.getInt(name + "Y"),
-            compoundTag.getInt(name + "Z")
+            NbtHelper.getInt(compoundTag, name + "X", 0),
+            NbtHelper.getInt(compoundTag, name + "Y", 0),
+            NbtHelper.getInt(compoundTag, name + "Z", 0)
         );
     }
     
@@ -674,10 +674,10 @@ public class Helper {
     public static DQuaternion getQuaternion(CompoundTag compoundTag, String name) {
         if (compoundTag.contains(name + "X")) {
             return new DQuaternion(
-                compoundTag.getDouble(name + "X"),
-                compoundTag.getDouble(name + "Y"),
-                compoundTag.getDouble(name + "Z"),
-                compoundTag.getDouble(name + "W")
+                NbtHelper.getDouble(compoundTag, name + "X", 0.0),
+                NbtHelper.getDouble(compoundTag, name + "Y", 0.0),
+                NbtHelper.getDouble(compoundTag, name + "Z", 0.0),
+                NbtHelper.getDouble(compoundTag, name + "W", 0.0)
             );
         }
         else {
@@ -686,7 +686,7 @@ public class Helper {
     }
     
     public static ListTag getCompoundList(CompoundTag tag, String name) {
-        return tag.getList(name, 10);
+    return NbtHelper.getList(tag, name, 10);
     }
     
     /**
@@ -927,7 +927,7 @@ public class Helper {
             return null;
         }
         
-        return new UUID(tag.getLong(key1), tag.getLong(key + "Least"));
+    return new UUID(NbtHelper.getLong(tag, key1, 0L), NbtHelper.getLong(tag, key + "Least", 0L));
     }
     
     public static Vec3 getFlippedVec(Vec3 vec, Vec3 flippingAxis) {

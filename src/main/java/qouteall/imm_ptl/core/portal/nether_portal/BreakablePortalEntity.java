@@ -7,6 +7,7 @@ import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -70,7 +71,7 @@ public abstract class BreakablePortalEntity extends Portal {
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
         super.readAdditionalSaveData(compoundTag);
         if (compoundTag.contains("netherPortalShape")) {
-            blockPortalShape = new BlockPortalShape(compoundTag.getCompound("netherPortalShape"));
+            blockPortalShape = new BlockPortalShape(NbtHelper.getCompound(compoundTag, "netherPortalShape", new CompoundTag()));
         }
         
         reversePortalId = Helper.getUuid(compoundTag, "reversePortalId");
@@ -79,22 +80,22 @@ public abstract class BreakablePortalEntity extends Portal {
             reversePortalId = Util.NIL_UUID;
         }
         
-        unbreakable = compoundTag.getBoolean("unbreakable");
+    unbreakable = NbtHelper.getBoolean(compoundTag, "unbreakable", false);
         
         if (compoundTag.contains("overlayBlockState")) {
             BlockState overlayBlockState = NbtUtils.readBlockState(
                 level().holderLookup(Registries.BLOCK),
-                compoundTag.getCompound("overlayBlockState")
+                NbtHelper.getCompound(compoundTag, "overlayBlockState", new CompoundTag())
             );
             if (overlayBlockState.isAir()) {
                 overlayInfo = null;
             }
             else {
-                double overlayOpacity = compoundTag.getDouble("overlayOpacity");
+                double overlayOpacity = NbtHelper.getDouble(compoundTag, "overlayOpacity", 0.0);
                 if (overlayOpacity == 0) {
                     overlayOpacity = 0.5;
                 }
-                double overlayOffset = compoundTag.getDouble("overlayOffset");
+                double overlayOffset = NbtHelper.getDouble(compoundTag, "overlayOffset", 0.0);
                 DQuaternion rotation = Helper.getQuaternion(compoundTag, "overlayRotation");
                 
                 overlayInfo = new OverlayInfo(
@@ -184,8 +185,9 @@ public abstract class BreakablePortalEntity extends Portal {
             return;
         }
         
-        if (!isPortalIntactOnThisSide()) {
-            markShouldBreak();
+        if (isPortalIntactOnThisSide()) {
+            breakableMirror.setAxisW(McHelper.getDirectionNormalVec(wDirection));
+            breakableMirror.setAxisH(McHelper.getDirectionNormalVec(hDirection));
         }
         else if (!isPortalPaired()) {
             Helper.err("Break portal because of abnormal pairing");

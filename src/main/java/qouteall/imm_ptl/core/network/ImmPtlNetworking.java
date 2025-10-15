@@ -74,11 +74,11 @@ public class ImmPtlNetworking {
         }
         
         public void handle(ServerPlayer player) {
-            ResourceKey<Level> dim = PortalAPI.serverIntToDimKey(
-                player.server, dimensionId
-            );
-            
-            ServerTeleportationManager.of(player.server).onPlayerTeleportedInClient(
+            MinecraftServer srv = player.getServer();
+            if (srv == null) return;
+            ResourceKey<Level> dim = PortalAPI.serverIntToDimKey(srv, dimensionId);
+
+            ServerTeleportationManager.of(srv).onPlayerTeleportedInClient(
                 player, dim, eyePosBeforeTeleportation, portalId
             );
         }
@@ -203,7 +203,7 @@ public class ImmPtlNetworking {
             }
             else {
                 // spawn new portal
-                Entity entity = entityType.create(world);
+                Entity entity = entityType.create(world, net.minecraft.world.entity.SpawnReason.MOB_SUMMONED);
                 Validate.notNull(entity, "Entity type is null");
                 
                 if (!(entity instanceof Portal portal)) {

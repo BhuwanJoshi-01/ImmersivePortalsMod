@@ -1,6 +1,7 @@
 package qouteall.imm_ptl.core.portal.animation;
 
 import net.minecraft.nbt.CompoundTag;
+import qouteall.imm_ptl.core.mc_utils.NbtHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
@@ -25,7 +26,7 @@ public interface PortalAnimationDriver {
     
     @Nullable
     public static PortalAnimationDriver fromTag(CompoundTag tag) {
-        String type = tag.getString("type");
+    String type = NbtHelper.getString(tag, "type", "");
         Function<CompoundTag, PortalAnimationDriver> deserializer = deserializerRegistry.get(
             McHelper.newResourceLocation(type)
         );

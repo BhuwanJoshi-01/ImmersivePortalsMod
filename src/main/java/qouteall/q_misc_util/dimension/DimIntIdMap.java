@@ -115,7 +115,8 @@ public class DimIntIdMap {
         Object2IntOpenHashMap<ResourceKey<Level>> toIntegerId = new Object2IntOpenHashMap<>();
         Int2ObjectOpenHashMap<ResourceKey<Level>> fromIntegerId = new Int2ObjectOpenHashMap<>();
         
-        intids.getAllKeys().forEach(dim -> {
+        java.util.Collection<String> keys = qouteall.imm_ptl.core.mc_utils.MyNbtTextFormatter.getCompoundKeys(intids);
+        keys.forEach(dim -> {
             if (intids.contains(dim)) {
                 int intid = intids.getInt(dim);
                 ResourceKey<Level> dimId = Helper.dimIdToKey(dim);
